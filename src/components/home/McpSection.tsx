@@ -8,12 +8,13 @@ export function McpSection({ height }: { height?: number | null }) {
     <section className="section">
       <div className="container mcp__grid">
         <div className="chat">
+          <span className="chat__label">Example</span>
           <div className="chat__msg chat__msg--user" data-reveal>
             How much LTC moved into MWEB in the last 24 hours?
           </div>
           <div className="chat__msg chat__msg--ai" data-reveal style={{ ["--d" as string]: "260ms" }}>
             <span className="chat__tool">
-              <Sparkle size={12} /> forcex-xtract · get_mweb_summary
+              <Sparkle size={12} /> forcex-xtract · get_charts_mweb
             </span>
             <div>8,155 LTC pegged in and 13,940 LTC pegged out. Net outflow of about 5,785 LTC.</div>
             <span className="chat__cite">

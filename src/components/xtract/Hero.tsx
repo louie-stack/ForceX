@@ -31,7 +31,7 @@ export function Hero({ height, validatedAt, state }: { height: number; validated
             Programmatic access to validated Litecoin data for builders, wallets, analysts, and institutions.
           </p>
           <div className="xtp-hero__actions" data-reveal style={{ ["--d" as string]: "300ms" }}>
-            <Link href="/signup?return_to=/account/%23api-keys" className="btn btn--accent btn--lg">
+            <Link href="/signin?return_to=/account/%23api-keys" className="btn btn--accent btn--lg">
               Get API access
               <span className="btn__ico">
                 <ArrowUpRight />

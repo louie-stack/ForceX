@@ -1029,6 +1029,14 @@
   background: var(--surface);
   box-shadow: var(--shadow-lg);
 }
+.chat__label {
+  justify-self: start;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
 .chat__msg {
   max-width: 88%;
   padding: 14px 16px;

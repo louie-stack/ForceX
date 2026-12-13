@@ -11,14 +11,14 @@ import { defaultRange, getChart } from "@/lib/xamine/provider";
 
 export const metadata: Metadata = {
   title: "Economic Throughput",
-  description: "Real economic activity on Litecoin: adjusted volume that strips change outputs and self-transfers from raw transfer totals.",
+  description: "Real economic activity on Litecoin: estimated economic payment volume with confidence bands, with change artifacts stripped out.",
 };
 
 export const revalidate = 900;
 
 const FACTS = [
-  { Icon: Layers, title: "Adjusted", body: "Change outputs and self-transfers removed, so the series measures value that moved between parties." },
-  { Icon: Chart, title: "Daily and weekly", body: "Completed history kept separate from the live window, with no in-progress bucket folded into the totals." },
+  { Icon: Layers, title: "Adjusted", body: "Change artifacts stripped out, so the series shows only the value actually moved between parties." },
+  { Icon: Chart, title: "Day, week, month and year", body: "Completed history kept separate from the live window, with no in-progress bucket folded into the totals." },
   { Icon: Shield, title: "Validated", body: "Every series anchored to the block it was built from, with provenance on every chart." },
 ];
 

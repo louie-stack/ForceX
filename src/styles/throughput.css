@@ -444,18 +444,25 @@
   text-decoration: line-through;
   text-decoration-color: var(--et-cut);
 }
-/* Step 2: the self-transfer is excluded. */
-.et-tx:is(.is-s1, .is-s2, .is-s3) .et-row--self .et-tag {
+/* Step 1: the uncertain tier is labelled, not removed. */
+.et-tag--unc {
+  color: var(--text-2);
+  outline: 1px dashed var(--line-2);
+  outline-offset: -1px;
+}
+.et-tx:is(.is-s0, .is-s1, .is-s2, .is-s3) .et-row--self .et-tag {
   opacity: 1;
   transform: none;
 }
-.et-tx:is(.is-s1, .is-s2, .is-s3) .et-row--self {
-  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--text) 6%, transparent) 0 1px, transparent 1px 5px);
+.et-tx:is(.is-s0, .is-s1, .is-s2, .is-s3) .et-row--self {
+  outline: 1px dashed var(--line-2);
+  outline-offset: -1px;
 }
-.et-tx:is(.is-s1, .is-s2, .is-s3) .et-row--self b {
-  color: var(--muted);
-  text-decoration: line-through;
-  text-decoration-color: var(--et-cut);
+/* Step 3: the uncertain tier widens the payment value into a band. */
+.et-tx.is-s2 .et-row--self,
+.et-tx.is-s3 .et-row--self {
+  background: color-mix(in srgb, var(--tint) 5%, transparent);
+  outline-color: color-mix(in srgb, var(--tint) 45%, transparent);
 }
 
 .et-tx__tally {
@@ -507,6 +514,18 @@
   white-space: nowrap;
 }
 .et-bar--pay.is-on b {
+  color: var(--tint);
+}
+.et-bar--band .et-bar__track i {
+  width: 0;
+  background: var(--tint);
+  box-shadow: none;
+}
+.et-bar--band .et-bar__track i.et-bar__ceil {
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--tint) 70%, transparent) 0 1px, transparent 1px 4px);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tint) 50%, transparent);
+}
+.et-bar--band.is-on b {
   color: var(--tint);
 }
 .et-anchor {

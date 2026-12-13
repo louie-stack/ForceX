@@ -19,11 +19,16 @@ export function FinalCta() {
         </p>
         <div className="final__actions" data-reveal>
           <Magnetic>
-            <Link href="/xplorer/litecoin" className="btn btn--accent btn--lg">
-              Open the explorer
+            <Link href="/signup" className="btn btn--accent btn--lg">
+              Create Free Account
               <span className="btn__ico">
                 <ArrowUpRight />
               </span>
+            </Link>
+          </Magnetic>
+          <Magnetic>
+            <Link href="/xplorer/litecoin" className="btn btn--ghost btn--lg">
+              Open the explorer
             </Link>
           </Magnetic>
           <Magnetic>

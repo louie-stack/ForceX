@@ -388,15 +388,15 @@ export function Pipeline() {
           <dl className="abt-pipe__dl">
             <div>
               <dt>Displayed</dt>
-              <dd>{ledger.tDisplayed.toLocaleString()}</dd>
+              <dd data-fx-live>{ledger.tDisplayed.toLocaleString()}</dd>
             </div>
             <div>
               <dt>Unverified</dt>
-              <dd>{unverified.toLocaleString()}</dd>
+              <dd data-fx-live>{unverified.toLocaleString()}</dd>
             </div>
             <div className="is-warn">
               <dt>Defects shown</dt>
-              <dd>{ledger.tDefects.toLocaleString()}</dd>
+              <dd data-fx-live>{ledger.tDefects.toLocaleString()}</dd>
             </div>
           </dl>
         </div>
@@ -405,21 +405,21 @@ export function Pipeline() {
           <dl className="abt-pipe__dl">
             <div>
               <dt>Displayed</dt>
-              <dd>{ledger.fDisplayed.toLocaleString()}</dd>
+              <dd data-fx-live>{ledger.fDisplayed.toLocaleString()}</dd>
             </div>
             <div className="is-bad">
               <dt>Caught</dt>
-              <dd>{ledger.fCaught.toLocaleString()}</dd>
+              <dd data-fx-live>{ledger.fCaught.toLocaleString()}</dd>
             </div>
             <div className="is-good">
               <dt>Verified</dt>
-              <dd>{verifiedPct}%</dd>
+              <dd data-fx-live>{verifiedPct}%</dd>
             </div>
           </dl>
         </div>
         <div className="abt-pipe__block abt-pipe__block--log">
           <span className="abt-pipe__k">Recent catches</span>
-          <ul className="abt-pipe__log">
+          <ul className="abt-pipe__log" data-fx-live>
             {ledger.log.length === 0 && <li className="is-empty">Listening for defects</li>}
             {ledger.log.map((e) => (
               <li key={e.id}>

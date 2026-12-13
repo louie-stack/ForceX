@@ -145,14 +145,13 @@
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--good);
+  color: var(--muted);
 }
 .abt-frame__status i {
   width: 6px;
   height: 6px;
   border-radius: 999px;
-  background: currentColor;
-  box-shadow: 0 0 8px color-mix(in srgb, var(--good) 60%, transparent);
+  box-shadow: inset 0 0 0 1px currentColor;
 }
 .abt-frame__legend {
   display: inline-flex;

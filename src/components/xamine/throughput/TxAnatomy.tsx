@@ -5,19 +5,21 @@ import { reduceMotion } from "@/lib/gsap";
 
 /**
  * The methodology, run on one illustrative transaction. Four steps cycle:
- * outputs are classified, the self-transfer is excluded, the payment
- * outputs are summed, and the result is anchored to the validated height.
+ * outputs are classified into tiers, payment outputs are summed against
+ * gross, the confidence band is drawn, and the bucket is valued in USD.
+ * Step copy follows ForceX's governed Adjusted Economic Volume method.
  * The step list on the left and the card on the right share one clock.
  */
 const STEPS = [
-  { title: "Classify every output", body: "Outputs are scored as payment or change from script type, ordering and value, against a confidence model." },
-  { title: "Exclude self-transfers", body: "Where inputs and outputs resolve to the same address cluster, nothing changed hands, so nothing is counted." },
-  { title: "Sum payment outputs", body: "The adjusted series is the sum of payment outputs per bucket. Gross stays the unfiltered output total." },
-  { title: "Anchor to a validated height", body: "Each series carries the validated height it was computed from, so every number traces back to a checked block." },
+  { title: "Classify every output", body: "Every transparent output of every transaction is classified into one of four tiers (payment, change-likely, change, or uncertain) using on-chain signals such as transaction shape, output value patterns, script-type composition, and round-number / dust heuristics." },
+  { title: "Sum the payments", body: "The Payment series sums the value of outputs classified as payments; the Gross series sums all transparent output value for reference." },
+  { title: "Draw the confidence band", body: "The band around the Payment line reflects the value range covered by the lower-confidence tiers: its floor is the high-confidence-payment-only total, and its ceiling adds in the uncertain tier." },
+  { title: "Value in LTC or USD", body: "Toggle USD to value each bucket at the day's closing Kraken spot price." },
 ];
 
 const GROSS = 57.9998;
 const PAY = 12.4;
+const UNCERTAIN = 8;
 
 export function TxAnatomy({ height }: { height: number | null }) {
   const host = useRef<HTMLDivElement>(null);
@@ -40,7 +42,8 @@ export function TxAnatomy({ height }: { height: number | null }) {
   }, [manual]);
 
   const s = step;
-  const adjusted = s >= 2;
+  const adjusted = s >= 1;
+  const banded = s >= 2;
 
   return (
     <div className="et-anat" ref={host}>
@@ -83,7 +86,7 @@ export function TxAnatomy({ height }: { height: number | null }) {
 
         <div className="et-tx__body">
           <div className="et-tx__col">
-            <span className="et-tx__label mono">Inputs · sender cluster A</span>
+            <span className="et-tx__label mono">Inputs</span>
             <div className="et-row et-row--in">
               <span className="mono">ltc1q8m…u4fa</span>
               <b className="mono">30.0000</b>
@@ -115,7 +118,7 @@ export function TxAnatomy({ height }: { height: number | null }) {
             <div className="et-row et-row--self">
               <span className="mono">ltc1q8m…71ee</span>
               <b className="mono">8.0000</b>
-              <em className="et-tag et-tag--cut mono">Self-transfer</em>
+              <em className="et-tag et-tag--unc mono">Uncertain</em>
             </div>
           </div>
         </div>
@@ -135,9 +138,17 @@ export function TxAnatomy({ height }: { height: number | null }) {
             </span>
             <b className="mono">{adjusted ? `${PAY.toFixed(4)} LTC` : "…"}</b>
           </div>
+          <div className={`et-bar et-bar--band ${banded ? "is-on" : ""}`}>
+            <span className="et-bar__label mono">Confidence band</span>
+            <span className="et-bar__track">
+              <i className="et-bar__ceil" style={{ width: banded ? `${((PAY + UNCERTAIN) / GROSS) * 100}%` : "0%" }} />
+              <i style={{ width: banded ? `${(PAY / GROSS) * 100}%` : "0%" }} />
+            </span>
+            <b className="mono">{banded ? `${PAY.toFixed(2)}–${(PAY + UNCERTAIN).toFixed(2)} LTC` : "…"}</b>
+          </div>
           <div className={`et-anchor mono ${s === 3 ? "is-on" : ""}`}>
             <i aria-hidden="true" />
-            Anchored to validated height {height != null ? `#${height.toLocaleString("en-US")}` : ""}
+            USD at the day&apos;s closing Kraken spot price
           </div>
         </footer>
       </div>

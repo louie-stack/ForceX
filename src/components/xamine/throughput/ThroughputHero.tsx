@@ -88,7 +88,7 @@ export function ThroughputHero({ days, sample, height, appHref, chartHref }: { d
           <h1 className="xh__title" id="et-title">
             Real economic activity, <span className="xh__hi">not</span> raw volume.
           </h1>
-          <p className="xh__lead">Adjusted volume removes change outputs and self-transfers, so the number you see is value that actually moved between parties.</p>
+          <p className="xh__lead">Estimated economic payment volume with confidence bands. Change returned to the sender is stripped out, so the number shows value actually moved between parties.</p>
         </div>
 
         <div className="xh__rail">
@@ -133,7 +133,7 @@ export function ThroughputHero({ days, sample, height, appHref, chartHref }: { d
                     <i className="et-sw et-sw--pay" /> Payment
                   </span>
                   <span>
-                    <i className="et-sw et-sw--cut" /> Change + self-transfer
+                    <i className="et-sw et-sw--cut" /> Change and uncertain
                   </span>
                 </div>
                 <div className={`xi__state mono ${sample ? "is-sample" : "is-ok"}`}>
@@ -192,7 +192,7 @@ export function ThroughputHero({ days, sample, height, appHref, chartHref }: { d
               <footer className="xi__stats">
                 <Stat label="Gross output · 30d" value={`${compact(grossSum)} LTC`} />
                 <Stat label="Adjusted payment · 30d" value={`${compact(paySum)} LTC`} tone="pay" />
-                <Stat label="Removed as plumbing" value={pct(removedShare)} />
+                <Stat label="Not counted as payment" value={pct(removedShare)} />
                 <Stat label="Validated height" value={height != null ? height.toLocaleString("en-US") : "—"} />
               </footer>
             </div>

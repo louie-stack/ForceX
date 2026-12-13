@@ -35,7 +35,14 @@ export function Hero() {
 
           <div className="vg__panel">
             <div className="vg__actions">
-              <Link href="/xamine" className="vgb vgb--primary">
+              <Link href="/signup" className="vgb vgb--primary">
+                <i className="vgb__dot" aria-hidden="true" />
+                <span className="vgb__label">Create Free Account</span>
+                <span className="vgb__ico" aria-hidden="true">
+                  <ArrowUpRight size={14} />
+                </span>
+              </Link>
+              <Link href="/xamine" className="vgb vgb--glass">
                 <i className="vgb__dot" aria-hidden="true" />
                 <span className="vgb__label">Open Xamine</span>
                 <span className="vgb__ico" aria-hidden="true">

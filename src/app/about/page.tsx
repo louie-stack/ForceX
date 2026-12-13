@@ -149,7 +149,7 @@ export default function AboutPage() {
               </span>
               <span className="abt-frame__status">
                 <i aria-hidden="true" />
-                Live
+                Illustration
               </span>
             </div>
             <Pipeline />

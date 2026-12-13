@@ -17,7 +17,7 @@ import { BlockSpecimen, type SpecimenHandle } from "./BlockSpecimen";
  * left all run off a single 0..6 progress value.
  */
 const STAGES = [
-  { name: "Parse", body: "Every block is decoded directly from the Litecoin node, MWEB extension data included. Nothing is taken from a third-party feed.", check: "Block decoded from the node", live: "Decoding from node", tint: "var(--muted)" },
+  { name: "Parse", body: "Every block is decoded directly from the Litecoin node, MWEB extension data included. No block data is taken from a third-party feed.", check: "Block decoded from the node", live: "Decoding from node", tint: "var(--muted)" },
   { name: "Store", body: "190 structural constraints are enforced by the schema itself, so an invalid relational state cannot be written in the first place.", check: "Write-path commit confirmed", live: "Writing under 190 constraints", tint: "var(--muted)" },
   { name: "Reconcile", body: "Balances, totals, counts and supply values are reconciled across the address ledger, the transaction links and the unspent output set.", check: "Accounting reconciled", live: "Reconciling three ledgers", tint: "var(--accent)" },
   { name: "Validate", body: "Thirteen live validation rules run against every block at the tip. Their result is recorded with the block height they were run at.", check: "13 per-block rules passing", live: "Running live rules", tint: "var(--accent)" },

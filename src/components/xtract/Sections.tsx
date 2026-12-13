@@ -12,7 +12,7 @@ const COVERAGE = [
 ];
 
 const CHECKS: [string, string][] = [
-  ["Validated controls", "14 live rules run at tip, recorded with the block they ran at"],
+  ["Validated controls", "14 live controls: 13 run on every block, and the node cross-check runs every 1,000 blocks"],
   ["Litecoin-first coverage", "chain, mempool, MWEB, market, and quality endpoints"],
   ["Governance before display", "meta.validation on every chain response"],
   ["Trusted on-chain intelligence", "adjusted volume and supply methodology, not raw totals"],
